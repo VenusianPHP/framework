@@ -43,6 +43,13 @@ trait BasePathManagement
     protected ?string $storage_path = null;
 
     /**
+     * The custom assets path defined by the developer.
+     *
+     * @var string|null
+     */
+    protected ?string $asset_path = null;
+
+    /**
      * The custom bootstrap path defined by the developer.
      *
      * @var string|null
@@ -77,6 +84,7 @@ trait BasePathManagement
         $this->registerInstance('path.config', $this->configPath());
         $this->registerInstance('path.database', $this->databasePath());
         $this->registerInstance('path.storage', $this->storagePath());
+        $this->registerInstance('path.assets', $this->assetPath());
 
         $this->useBootstrapPath(value(function () {
             return is_dir($directory = $this->basePath('.venusian'))
@@ -208,6 +216,34 @@ trait BasePathManagement
         return $this;
     }
 
+    /**
+     * Get the path to the assets directory: the read-only files the app hands to native
+     * libraries (images, fonts, sounds), which cannot open a phar:// path. A packaged app
+     * finds them as real files beside its phar.
+     *
+     * @param  string  $path
+     * @return string
+     */
+    public function assetPath(string $path = ''): string
+    {
+        if (! $this->asset_path && ($packaged = $this->packagedPaths())) {
+            return $this->joinPaths($packaged->assetPath(), $path);
+        }
+
+        return $this->joinPaths($this->asset_path ?: $this->basePath('assets'), $path);
+    }
+
+    /**
+     * Set the assets directory.
+     */
+    public function useAssetPath(string $path): static
+    {
+        $this->asset_path = $path;
+
+        $this->registerInstance('path.assets', $path);
+
+        return $this;
+    }
 
     /**
      * Join the given paths together.

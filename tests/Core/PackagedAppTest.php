@@ -22,6 +22,7 @@ beforeEach(function () {
         'packaged' => $app->runningPackaged(),
         'storage' => $app->storagePath(),
         'database' => $app->databasePath('database.sqlite'),
+        'assets' => $app->assetPath('icon.png'),
         'config_cache' => $app->getCachedConfigPath(),
         'providers' => $app->getBootstrapProvidersPath(),
         'seeded' => @file_get_contents($app->databasePath('database.sqlite')),
@@ -58,7 +59,20 @@ it('moves storage, database and caches to the data directory and seeds it', func
     expect($report['packaged'])->toBeTrue()
         ->and($report['storage'])->toBe($data.'/storage')
         ->and($report['database'])->toBe($data.'/database/database.sqlite')
+        ->and($report['assets'])->toBe(realpath($this->root).'/assets/icon.png')
         ->and($report['config_cache'])->toBe($data.'/bootstrap/cache/config.php')
         ->and($report['providers'])->toBe('phar://'.realpath($this->root).'/probe.phar/bootstrap/providers.php')
         ->and($report['seeded'])->toBe('shipped');
+});
+
+it('finds assets under the base path outside a phar, and where useAssetPath() says', function () {
+    $app = new Voyager\Core\RenderedInstance($this->root.'/app');
+
+    expect($app->assetPath('icon.png'))->toBe($this->root.'/app/assets/icon.png')
+        ->and($app->make('path.assets'))->toBe($this->root.'/app/assets');
+
+    $app->useAssetPath($this->root.'/elsewhere');
+
+    expect($app->assetPath('icon.png'))->toBe($this->root.'/elsewhere/icon.png')
+        ->and($app->make('path.assets'))->toBe($this->root.'/elsewhere');
 });

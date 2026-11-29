@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: Packaged mode
-description: An app whose base path is inside a phar keeps storage, database and bootstrap caches in the user's data directory, seeded from the phar on first run.
+description: An app whose base path is inside a phar keeps storage, database and bootstrap caches in the user's data directory, seeded from the phar on first run, and reads its assets as real files beside the phar.
 resource: src/Voyager/Core/PackagedPaths.php
 tags: [core, paths, phar, build]
 status: draft
@@ -15,10 +15,13 @@ sources:
     title: runningPackaged(), packagedPaths()
   - id: base
     resource: src/Voyager/Core/Concerns/BasePathManagement.php
-    title: storagePath(), databasePath()
+    title: storagePath(), databasePath(), assetPath()
   - id: caches
     resource: src/Voyager/Core/Concerns/InstanceBootstrapping.php
     title: normalizeCachePath()
+  - id: glob
+    resource: src/Voyager/Filesystem/Filesystem.php
+    title: Filesystem::glob() and tests/Filesystem/PharGlobTest.php
   - id: unit
     resource: tests/Core/PackagedPathsTest.php
     title: PackagedPaths Pest coverage
@@ -50,6 +53,14 @@ Name: phar metadata `name`, else the phar's basename.[^paths]
 * `packages.php`, `services.php`, `config.php`, `signals.php` caches → `<data>/bootstrap/cache/` unless their `APP_*_CACHE` env names a path.[^caches][^e2e]
 * `bootstrap/providers.php` stays in the phar.[^e2e]
 
+# Assets
+
+`assetPath()` (helper `asset_path()`, container `path.assets`) is the app's `assets/`: the read-only files it hands to native libraries (images, fonts, sounds). A native loader such as `NSImage` cannot open a `phar://` path, so a build ships `assets/` as real files in the directory that holds the phar, and a packaged app finds them there: `dirname(<phar file>)/assets`. Outside a phar it is `base_path('assets')`. `useAssetPath()` overrides both. Nothing is copied to the data directory: the files stay read-only, inside the signed package.[^paths][^base][^unit][^e2e]
+
+# Reading the phar
+
+PHP's `glob()` reads the real filesystem only and returns nothing for a `phar://` pattern. `Filesystem::glob()` matches such a pattern itself, segment by segment against each directory's names (`GLOB_ONLYDIR`, `GLOB_NOSORT` honored), so the migrator finds `database/migrations` inside the phar and `ProvisionDatabase` migrates a packaged app's database on every start: a first run with no seeded database, and an upgrade whose database an earlier build created.[^glob]
+
 # Seed
 
 First call creates `<data>/bootstrap/cache` and copies `storage/` and `database/` out of the phar. Guard is `is_dir(<data>)`: a second run, or a newer phar, never touches the user's files.[^paths][^unit]
@@ -58,7 +69,8 @@ Every call compares the phar's size and modification time with `<data>/bootstrap
 
 [^paths]: PackagedPaths
 [^instance]: runningPackaged(), packagedPaths()
-[^base]: storagePath(), databasePath()
+[^base]: storagePath(), databasePath(), assetPath()
 [^caches]: normalizeCachePath()
+[^glob]: Filesystem::glob() and tests/Filesystem/PharGlobTest.php
 [^unit]: PackagedPaths Pest coverage
 [^e2e]: phar end-to-end Pest coverage

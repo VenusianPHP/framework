@@ -128,7 +128,7 @@ it('goes straight to the list and installs what stays selected', function () {
     expect($host->commands)->toBe([
         [EXT_PHP_CONFIG, '--php-binary'],
         [EXT_PHP, EXT_PIE, '--version'],
-        [EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/kqueue:^0.10', '--with-php-config='.EXT_PHP_CONFIG],
+        [EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/kqueue:^0.11', '--with-php-config='.EXT_PHP_CONFIG],
         [EXT_PHP, '--ri', 'kqueue'],
         [EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/multicurl:^0.11', '--with-php-config='.EXT_PHP_CONFIG],
         [EXT_PHP, '--ri', 'multicurl'],
@@ -143,7 +143,7 @@ it('installs the one named extension without showing the list', function () {
     $shared = interview($host, only: 'epoll', interactive: false);
 
     expect($shared->extension_results)->toBe(['epoll' => 'installed'])
-        ->and($host->commands)->toContain([EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/epoll:^0.10', '--with-php-config='.EXT_PHP_CONFIG])
+        ->and($host->commands)->toContain([EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/epoll:^0.11', '--with-php-config='.EXT_PHP_CONFIG])
         ->and($host->commands)->not->toContain([EXT_PHP, EXT_PIE, 'install', 'php-io-extensions/multicurl:^0.11', '--with-php-config='.EXT_PHP_CONFIG])
         ->and(Prompt::strippedContent())->not->toContain('Extensions to install');
 });

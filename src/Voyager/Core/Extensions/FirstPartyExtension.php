@@ -8,8 +8,8 @@ namespace Voyager\Core\Extensions;
  */
 enum FirstPartyExtension: string
 {
-    case EPOLL = 'php-io-extensions/epoll:^0.10';
-    case KQUEUE = 'php-io-extensions/kqueue:^0.10';
+    case EPOLL = 'php-io-extensions/epoll:^0.11';
+    case KQUEUE = 'php-io-extensions/kqueue:^0.11';
     case MULTICURL = 'php-io-extensions/multicurl:^0.11';
 
     /** The case PHP loads under this name, or null. */

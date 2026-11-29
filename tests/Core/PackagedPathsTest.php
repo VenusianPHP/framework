@@ -50,6 +50,13 @@ it('seeds storage and database once', function () {
     expect(file_get_contents($paths->dataPath('database/database.sqlite')))->toBe('edited by the user');
 });
 
+it('finds assets as real files in the directory that holds the phar', function () {
+    $paths = new PackagedPaths('phar://'.$this->root.'/bin/example.phar', 'Example', $this->root.'/home', 'Darwin');
+
+    expect($paths->assetPath())->toBe($this->root.'/bin/assets')
+        ->and($paths->assetPath('icons/star.png'))->toBe($this->root.'/bin/assets/icons/star.png');
+});
+
 it('is absent outside a phar', function () {
     expect(PackagedPaths::fromRunningPhar())->toBeNull()
         ->and(PackagedPaths::fromRunningPhar($this->root.'/phar'))->toBeNull();

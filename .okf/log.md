@@ -1,5 +1,11 @@
 # Update Log
 
+## 2026-11-28
+
+* **Fix**: [Packaged mode](orientation/packaged-mode.md) — `Filesystem::glob()` matches a `phar://` pattern itself; PHP's `glob()` finds nothing inside a phar, so the migrator listed no migrations and `ProvisionDatabase` never migrated a packaged app's database (an upgrade kept the earlier build's tables). Test: `tests/Filesystem/PharGlobTest.php`.
+* **Update**: [Packaged mode](orientation/packaged-mode.md) — `assetPath()`, `useAssetPath()`, the `asset_path()` helper and the `path.assets` binding: the app's `assets/`, `base_path('assets')` from source and `dirname(<phar file>)/assets` packaged, where `venusian build` ships it as real files. Native image, font and sound loaders cannot open `phar://` paths. `PackagedPaths::assetPath()`. Tests: the packaged and source paths, and `useAssetPath()`.
+* **Fix**: [install:ext](console/install-ext.md) — `FirstPartyExtension::EPOLL` and `KQUEUE` install `php-io-extensions/epoll:^0.11` and `kqueue:^0.11`; they still named the 0.10 line beside `multicurl:^0.11`. Framework 0.11.2 (`composer.json`, `RenderedInstance::VERSION`).
+
 ## 2026-11-23
 
 * **Rename**: the pcurl async driver is the multicurl driver, after php-io-extensions/pcurl became php-io-extensions/multicurl (ext-multicurl, class `Multicurl\Multi`). Driver key and config `http.async.drivers.multicurl`, `auto` checks `extension_loaded('multicurl')`; `LoopMulticurlHandler`, `createMulticurlDriver()`, `AsyncResource::MULTICURL` (`http.multicurl`); enums `MulticurlOption`, `MulticurlPoll`, `MulticurlSelect`, `MulticurlSocket`. `install:ext` offers `multicurl` (`FirstPartyExtension::MULTICURL`, `php-io-extensions/multicurl:^0.11`; the package has no 0.10 line). `suggest` lists `php-io-extensions/multicurl` at `^0.11.1`, the Http subpackage `ext-multicurl`. `phpstan/stubs/multicurl/` is copied from multicurl `ide/0.11.1`. Updated: [Async drivers](http/async-drivers.md), [Http client](http/component.md), [install:ext](console/install-ext.md), [Framework](orientation/framework.md). PHPStan clean; suite 660 passed, 19 skipped on Homebrew PHP 8.4 NTS, and the multicurl driver tests pass on NTS and ZTS.

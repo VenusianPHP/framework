@@ -14,6 +14,9 @@ use function Voyager\NutsAndBolts\join_paths;
  * in the user's data directory, seeded from the phar on first run only. The
  * bootstrap caches describe the phar that wrote them, so a different phar (an
  * upgrade, a rebuild) drops them and the framework writes them again.
+ *
+ * Files a native library opens (images, fonts, sounds) cannot be read through
+ * phar://, so a build ships the app's assets/ as real files beside the phar.
  */
 final class PackagedPaths
 {
@@ -84,6 +87,18 @@ final class PackagedPaths
         };
 
         return join_paths($base, $path);
+    }
+
+    /**
+     * The app's assets/ directory, shipped as real files in the directory that holds the phar:
+     * a native library cannot open a phar:// path, and the files stay read-only and signed with
+     * the package.
+     */
+    public function assetPath(string $path = ''): string
+    {
+        $file = str_starts_with($this->phar_root, 'phar://') ? substr($this->phar_root, strlen('phar://')) : $this->phar_root;
+
+        return join_paths(dirname($file), 'assets', $path);
     }
 
     /**

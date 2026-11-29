@@ -53,6 +53,19 @@ if (! function_exists('base_path')) {
     }
 }
 
+if (! function_exists('asset_path')) {
+    /**
+     * Get the path to the assets directory, as real files a native library can open.
+     *
+     * @param string $path
+     * @throws ReflectionException
+     */
+    function asset_path(string $path = ''): string
+    {
+        return app()->assetPath($path);
+    }
+}
+
 if (! function_exists('database_path')) {
     /**
      * Get the path to the database directory.
