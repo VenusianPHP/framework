@@ -10,7 +10,10 @@ return [
     'pool_waiters' => [
         'default' => env('IO_POOLS_WAITER_BACKEND', 'auto'),
         'drivers' => [
-            'epoll' => [],
+            'epoll' => [
+                // Wait with epoll_pwait, in whole milliseconds, for a kernel before 5.11 that has no epoll_pwait2.
+                'milliseconds' => env('IO_POOLS_EPOLL_MILLISECONDS', false),
+            ],
             'kqueue' => [],
             'select' => [],
         ]

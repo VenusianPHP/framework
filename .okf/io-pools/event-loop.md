@@ -53,7 +53,7 @@ Contract: `at()`, `every()`, `promise()`, `await()`, `async()`, `defer()`, `post
 
 # Config
 
-`io-pools.event_loop.pace_ms` (16) caps a wait while anything polled is registered. `event_loop.mail_handlers.default` (`signal`). `pool_waiters.default` (`auto`). `promise_engines.default` (`guzzle`; `react` needs `react/promise`).[^config]
+`io-pools.event_loop.pace_ms` (16) caps a wait while anything polled is registered. `event_loop.mail_handlers.default` (`signal`). `pool_waiters.default` (`auto`). `pool_waiters.drivers.epoll.milliseconds` (`false`): the epoll backend waits with `epoll_pwait` in whole milliseconds, rounded up, for a kernel before 5.11 that has no `epoll_pwait2`. `promise_engines.default` (`guzzle`; `react` needs `react/promise`).[^config]
 
 [^loop]: EventLoop
 [^contract]: Loop contract

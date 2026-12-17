@@ -9,10 +9,10 @@ interface Waiter
     public function supports(WakeReason $kind): bool;
 
     /**
-     * @param int|null $deadline absolute hrtime(true) of the soonest deadline, or null
+     * @param int|float|null $deadline absolute hrtime(true) of the soonest deadline, a float where an int is 32 bits, or null
      * @return array<string, list<Wake>>
      */
-    public function wait(?int $deadline = null): array;
+    public function wait(int|float|null $deadline = null): array;
 
     /** The backend's descriptor(): readable whenever a wait would return something, or null. */
     public function descriptor(): ?int;

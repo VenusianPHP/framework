@@ -23,6 +23,7 @@ dataset('lifecycle backends', function () {
 
     if (extension_loaded('epoll')) {
         yield 'epoll' => [fn () => new EpollWaiterBackend()];
+        yield 'epoll in milliseconds' => [fn () => new EpollWaiterBackend(milliseconds: true)];
     }
 });
 
