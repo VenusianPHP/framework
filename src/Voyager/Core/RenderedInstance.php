@@ -38,7 +38,7 @@ class RenderedInstance extends ControlPanel implements FrameworkCore, CachesConf
      *
      * @var string
      */
-    const string VERSION = '0.11.2';
+    const string VERSION = '0.12.0';
 
     /**
      * Indicates if the application has "booted".

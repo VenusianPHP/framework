@@ -7,7 +7,7 @@
         "scrapyard-io"
     ],
     "license": "MIT",
-    "version": "0.11.2",
+    "version": "0.12.0",
     "support": {
         "issues": "https://github.com/VenusianPHP/framework/issues",
         "source": "https://github.com/VenusianPHP/framework"
@@ -111,9 +111,9 @@
         "league/flysystem-path-prefixing": "Required to use the prefix disk option (^3.25.1).",
         "league/flysystem-read-only": "Required to use the read-only disk option (^3.25.1).",
         "league/flysystem-sftp-v3": "Required to use the sftp driver (^3.25.1).",
-        "php-io-extensions/epoll": "Required to use the epoll waiter backend on Linux (^0.11.0).",
-        "php-io-extensions/kqueue": "Required to use the kqueue waiter backend on macOS and BSD (^0.11.0).",
-        "php-io-extensions/multicurl": "Required for the multicurl async driver: curl's own sockets wait on the loop (^0.11.1).",
+        "php-io-extensions/epoll": "Required to use the epoll waiter backend on Linux (^0.12.0).",
+        "php-io-extensions/kqueue": "Required to use the kqueue waiter backend on macOS and BSD (^0.12.0).",
+        "php-io-extensions/multicurl": "Required for the multicurl async driver: curl's own sockets wait on the loop (^0.12.0).",
         "predis/predis": "Required to use the predis connector (^2.3|^3.0).",
         "pusher/pusher-php-server": "Required to use the Pusher and Reverb broadcast drivers (^7.0).",
         "react/promise": "Required to use the react promise engine (^3.0).",
@@ -122,7 +122,7 @@
     "require-dev": {
         "fakerphp/faker": "^1.24",
         "mockery/mockery": "^1.6",
-        "pestphp/pest": "^4",
+        "pestphp/pest": "^5",
         "phpstan/phpstan": "^2.1"
     },
     "scripts": {},
@@ -159,7 +159,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.11.x-dev"
+            "dev-main": "0.12.x-dev"
         }
     },
     "config": {

@@ -60,7 +60,7 @@ ExtensionStateNode → PhpConfigFinderNode → PieFinderNode → ExtensionSelect
 * PIE is always run as `[PHP_BINARY, pie, …]`: PIE targets the PHP that runs it.
 * php-config: the one beside the binary (`php8.4` → `php-config8.4`), then `PATH`; taken when its `--php-binary` is the running binary, and passed as `--with-php-config`. None on the machine → no flag, PIE's build-tool check takes over. Only a foreign one → ends with a note.
 * PIE: on `PATH` or in `~/.local/bin`; counts only if it runs under this PHP and prints `(PIE)`. Missing → asks, downloads `pie.phar` to `~/.local/bin/pie`, runs `self-verify`, removes a copy that fails. Never downloaded on a non-interactive run.
-* Install: one `pie install <package>:^0.11` per extension, on the terminal (sudo, build tools). A failure does not stop the next. Then `[php, '--ri', name]`.
+* Install: one `pie install <package>:^0.12` per extension, on the terminal (sudo, build tools). A failure does not stop the next. Then `[php, '--ri', name]`.
 * Outcomes: `installed` · `failed (PIE exit code N)` · `failed (<exception message>)` · `installed by PIE, but {php} does not load it`.
 
 # ChecklistPrompt

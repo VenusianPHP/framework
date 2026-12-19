@@ -1,5 +1,11 @@
 # Update Log
 
+## 2026-12-18
+
+* **Version**: Framework 0.12.0 in `composer.json` and `RenderedInstance::VERSION`; every component's `branch-alias` is `0.12.x-dev` and its `venusian-voyager/*` constraints are `^0.12.0`. `suggest` names php-io-extensions epoll, kqueue and multicurl at `^0.12.0`, and [install:ext](console/install-ext.md) installs them from `^0.12`.
+* **Tests**: Pest `^5`. Pest 4 does not install on PHP 8.6.
+* **Fix**: PHP 8.6 deprecates `spl_object_hash()`. The container's build stack (`ControlPanel::build()`), a closure global scope's key (`HasGlobalScopes::addGlobalScope()`) and `Onceable`'s hash of an object use `spl_object_id()`. On 8.6 the notice from `build()` reached logs, worker output and the JSON a concurrent process answers with, which failed ten tests.
+
 ## 2026-11-28
 
 * **Fix**: [Packaged mode](orientation/packaged-mode.md) — `Filesystem::glob()` matches a `phar://` pattern itself; PHP's `glob()` finds nothing inside a phar, so the migrator listed no migrations and `ProvisionDatabase` never migrated a packaged app's database (an upgrade kept the earlier build's tables). Test: `tests/Filesystem/PharGlobTest.php`.

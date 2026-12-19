@@ -8,9 +8,9 @@ namespace Voyager\Core\Extensions;
  */
 enum FirstPartyExtension: string
 {
-    case EPOLL = 'php-io-extensions/epoll:^0.11';
-    case KQUEUE = 'php-io-extensions/kqueue:^0.11';
-    case MULTICURL = 'php-io-extensions/multicurl:^0.11';
+    case EPOLL = 'php-io-extensions/epoll:^0.12';
+    case KQUEUE = 'php-io-extensions/kqueue:^0.12';
+    case MULTICURL = 'php-io-extensions/multicurl:^0.12';
 
     /** The case PHP loads under this name, or null. */
     public static function named(string $extension): ?self
