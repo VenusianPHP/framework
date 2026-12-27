@@ -3,6 +3,7 @@
 ## 2026-12-27
 
 * **Version**: Framework 0.12.1 in `composer.json` and `RenderedInstance::VERSION`.
+* **Tests**: CI runs PHP 8.6, NTS and ZTS, beside 8.4 and 8.5: six cells. The 8.6 floor is 8.6.0.
 * **Update**: `venusian-voyager/io-pools` suggests `venusian-voyager/nuts-and-bolts` instead of requiring it, and accepts `guzzlehttp/promises` `^2.0|^3.0`. The loop, timers, fibers and promise engines install and run without the framework; the service provider and the config-driven managers need NutsAndBolts and Core, and the process and thread worker pools need Core. The framework itself stays on Guzzle 7 and promises 2. Pull requests 11 and 12, by Levi Behunin.
 
 ## 2026-12-18
