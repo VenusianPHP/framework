@@ -17,15 +17,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
         # ZTS runs the thread pool's rows instead of skipping them.
         ts: [nts, zts]
         # Security floor (composer.json "php": "~8.4.27||^8.5.12"): each line's lowest patched release.
+        # 8.6 began after those fixes, so its floor is its first release.
         include:
           - php: '8.4'
             min: '8.4.27'
           - php: '8.5'
             min: '8.5.12'
+          - php: '8.6'
+            min: '8.6.0'
 
     name: PHP ${{ matrix.php }} ${{ matrix.ts }}
 
