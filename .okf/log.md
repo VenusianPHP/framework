@@ -1,5 +1,10 @@
 # Update Log
 
+## 2026-12-27
+
+* **Version**: Framework 0.12.1 in `composer.json` and `RenderedInstance::VERSION`.
+* **Update**: `venusian-voyager/io-pools` suggests `venusian-voyager/nuts-and-bolts` instead of requiring it, and accepts `guzzlehttp/promises` `^2.0|^3.0`. The loop, timers, fibers and promise engines install and run without the framework; the service provider and the config-driven managers need NutsAndBolts and Core, and the process and thread worker pools need Core. The framework itself stays on Guzzle 7 and promises 2. Pull requests 11 and 12, by Levi Behunin.
+
 ## 2026-12-18
 
 * **Version**: Framework 0.12.0 in `composer.json` and `RenderedInstance::VERSION`; every component's `branch-alias` is `0.12.x-dev` and its `venusian-voyager/*` constraints are `^0.12.0`. `suggest` names php-io-extensions epoll, kqueue and multicurl at `^0.12.0`, and [install:ext](console/install-ext.md) installs them from `^0.12`.
