@@ -209,6 +209,35 @@ it('makes its descriptor readable while a watched stream is ready, and quiet onc
 })->skip(! extension_loaded('kqueue') && ! extension_loaded('epoll'), 'needs ext-kqueue or ext-epoll');
 
 describe('kqueue', function () {
+    /** Whether deleting the waiter's own timer finds none, as it does when no wait left one behind. */
+    function leftNoTimer(KqueueWaiterBackend $backend): bool
+    {
+        $timer = new kevent();
+        EV_SET($timer, 0, EVFILT_TIMER, EV_DELETE, 0, 0, 0);
+
+        return kevent($backend->descriptor(), [$timer], 1, $none, 0, null) === -1 && kqueue_errno() === ENOENT;
+    }
+
+    it('fires what is ready in a wait of any length, and leaves no timer behind', function (?int $timeout_ns) {
+        [$a, $b] = streamPair();
+        $backend = new KqueueWaiterBackend();
+        $backend->add('reader', $wake = new Readable($a));
+        fwrite($b, 'x');
+
+        expect($backend->wait($timeout_ns))->toBe(['reader' => [$wake]])
+            ->and(leftNoTimer($backend))->toBeTrue();
+    })->with(['a glance' => 0, 'a short one' => 100_000_000, 'a long one' => 100_000_001, 'an endless one' => null]);
+
+    it('ends a short wait by itself, telling nobody, with no timer left and its descriptor quiet', function () {
+        [$a, $b] = streamPair();
+        $backend = new KqueueWaiterBackend();
+        $backend->add('reader', new Readable($a));
+
+        expect($backend->wait(1))->toBe([])
+            ->and(leftNoTimer($backend))->toBeTrue()
+            ->and(descriptorReadable($backend->descriptor()))->toBeFalse();
+    });
+
     it('fires a signal and keeps the process alive through it', function () {
         $backend = new KqueueWaiterBackend();
         $backend->add('signals', $wake = new ControlSignal(SIGUSR2));
