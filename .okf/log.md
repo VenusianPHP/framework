@@ -1,5 +1,10 @@
 # Update Log
 
+## 2026-12-31
+
+* **Version**: Framework 0.12.2 in `composer.json` and `RenderedInstance::VERSION`.
+* **Fix**: `ThreadSupport` starts its child on a script, `IOPools/bin/thread-probe`, and not on code given to `-r`. In an app packaged by `venusian build`, `PHP_BINARY` is the app, which opened again for `-r`, and each copy probed in turn.
+
 ## 2026-12-27
 
 * **Version**: Framework 0.12.1 in `composer.json` and `RenderedInstance::VERSION`.
